@@ -2,7 +2,7 @@ import { INVOICE_FIELDS } from "@r_masseater/ocr-decide";
 import type { FieldValue } from "@r_masseater/ocr-decide";
 import { Option, Array as Arr, pipe } from "effect";
 
-import { COPY } from "./copy";
+import { COPY } from "#/shared/config";
 
 const COST_DIGITS = 5;
 

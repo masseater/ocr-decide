@@ -3,11 +3,9 @@ import { Array as Arr, Option } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { useExtract } from "#/pages/extract/api/use-extract";
-import { usePicture } from "#/pages/extract/api/use-picture";
-import { COPY } from "#/pages/extract/model/copy";
-import { useApiKey, useWay } from "#/pages/extract/model/draft";
-import { WAYS } from "#/pages/extract/model/ways";
+import { usePicture, useApiKey, useWay, WAYS } from "#/entities/extraction";
+import { useExtract } from "#/features/run-extract/api/use-extract";
+import { COPY } from "#/shared/config";
 
 import { ExtractResult } from "./extract-result";
 

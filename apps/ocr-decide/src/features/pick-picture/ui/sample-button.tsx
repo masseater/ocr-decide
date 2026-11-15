@@ -2,7 +2,7 @@ import { Button } from "@masseater.dev/web-ui";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { useSetChoice } from "#/pages/extract/model/draft";
+import { useSetChoice } from "#/entities/extraction";
 
 const SampleButton = ({ name, label }: Readonly<{ name: string; label: string }>): ReactNode => {
   const choose = useSetChoice();

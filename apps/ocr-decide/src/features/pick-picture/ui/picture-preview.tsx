@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { usePicture } from "#/pages/extract/api/use-picture";
+import { usePicture } from "#/entities/extraction";
 
 const PicturePreview = (): ReactNode => {
   const picture = usePicture();

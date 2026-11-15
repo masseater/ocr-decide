@@ -2,11 +2,9 @@ import { Array as Arr, pipe } from "effect";
 import { useCallback } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 
-import { COPY } from "#/pages/extract/model/copy";
-import { useSetWay, useWay } from "#/pages/extract/model/draft";
-import { WAYS } from "#/pages/extract/model/ways";
-
-import { SELECT_CLASS } from "./select-class";
+import { useSetWay, useWay, WAYS } from "#/entities/extraction";
+import { COPY } from "#/shared/config";
+import { SELECT_CLASS } from "#/shared/ui/select-class";
 
 const WayField = (): ReactNode => {
   const way = useWay();

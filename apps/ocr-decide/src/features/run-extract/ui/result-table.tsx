@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Line } from "#/pages/extract/model/result";
+import type { Line } from "#/entities/extraction";
 
 import { ResultRows } from "./result-rows";
 

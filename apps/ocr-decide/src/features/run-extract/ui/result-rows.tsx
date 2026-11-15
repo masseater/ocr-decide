@@ -1,7 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import type { Line } from "#/pages/extract/model/result";
+import type { Line } from "#/entities/extraction";
 
 import { ResultRow } from "./result-row";
 

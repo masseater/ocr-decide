@@ -3,7 +3,7 @@ import type { FieldValue } from "@r_masseater/ocr-decide";
 import { useMutation } from "@tanstack/react-query";
 import { Duration, Effect, Layer } from "effect";
 
-import type { Way } from "#/pages/extract/model/ways";
+import type { Way } from "#/entities/extraction";
 
 type Outcome =
   | { readonly status: "failed"; readonly reason: string }
@@ -69,5 +69,5 @@ const useExtract = (): Readonly<{ state: ExtractState; start: (request: Request)
   return { state: { status: "idle" }, start: mutation.mutate };
 };
 
-export type { ExtractState, Outcome };
+export type { ExtractState, Outcome, Request };
 export { useExtract };

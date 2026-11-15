@@ -3,11 +3,9 @@ import { FileUp } from "lucide-react";
 import { useCallback } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 
-import { usePicture } from "#/pages/extract/api/use-picture";
-import type { Picture } from "#/pages/extract/api/use-picture";
-import { COPY } from "#/pages/extract/model/copy";
-import { useSetChoice } from "#/pages/extract/model/draft";
-import { SAMPLES } from "#/pages/extract/model/samples";
+import { usePicture, useSetChoice, SAMPLES } from "#/entities/extraction";
+import type { Picture } from "#/entities/extraction";
+import { COPY } from "#/shared/config";
 
 import { SampleButton } from "./sample-button";
 

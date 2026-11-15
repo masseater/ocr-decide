@@ -1,8 +1,8 @@
 import { CircleX } from "lucide-react";
 import type { ReactNode } from "react";
 
-import type { ExtractState } from "#/pages/extract/api/use-extract";
-import { linesOf } from "#/pages/extract/model/result";
+import { linesOf } from "#/entities/extraction";
+import type { ExtractState } from "#/features/run-extract/api/use-extract";
 
 import { ResultTable } from "./result-table";
 
