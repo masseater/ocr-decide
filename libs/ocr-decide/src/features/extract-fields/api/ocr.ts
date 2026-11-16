@@ -1,8 +1,8 @@
 import { Effect, Array as Arr, String as Str, pipe } from "effect";
 import type { WorkerOptions } from "tesseract.js";
 
-import type { Fragment } from "./fragment.ts";
-import { OcrError } from "./ocr-error.ts";
+import type { Fragment } from "#/entities/fragment/index.ts";
+import { OcrError } from "#/shared/lib/ocr-error.ts";
 
 export interface OcrRequest {
   readonly image: Uint8Array;

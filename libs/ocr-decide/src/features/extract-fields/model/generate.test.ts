@@ -2,12 +2,13 @@ import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { decode, encode } from "fast-png";
 import { expect, test } from "vite-plus/test";
 
-import { INVOICE_FIELDS } from "./fields.ts";
-import type { Fragment } from "./fragment.ts";
+import { INVOICE_FIELDS } from "#/entities/fragment/index.ts";
+import type { Fragment } from "#/entities/fragment/index.ts";
+import { ModelApi } from "#/shared/api/index.ts";
+import type { Part } from "#/shared/api/index.ts";
+import { ImageError } from "#/shared/lib/image-error.ts";
+
 import { extractFromImage, rereadLowConfidence } from "./generate.ts";
-import { ImageError } from "./image-error.ts";
-import { ModelApi } from "./model-api.ts";
-import type { Part } from "./model-api.ts";
 
 const SIZE = { width: 2, height: 2 } as const;
 

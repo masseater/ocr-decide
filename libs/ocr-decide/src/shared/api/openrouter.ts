@@ -5,9 +5,10 @@ import { Array as Arr, Config, Effect, Layer, Option, Redacted, pipe } from "eff
 import { Base64 } from "effect/encoding";
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 
+import { ModelError } from "#/shared/lib/model-error.ts";
+
 import { ModelApi } from "./model-api.ts";
 import type { Part } from "./model-api.ts";
-import { ModelError } from "./model-error.ts";
 
 export const PRODUCT_NAME = "ocr-decide";
 

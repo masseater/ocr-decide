@@ -3,8 +3,8 @@ import { convertIndexedToRgb, decode, encode, hasPngSignature } from "fast-png";
 import type { DecodedPng } from "fast-png";
 import type { Rectangle } from "tesseract.js";
 
-import type { Box } from "./fragment.ts";
-import { ImageError } from "./image-error.ts";
+import type { Box } from "#/entities/fragment/index.ts";
+import { ImageError } from "#/shared/lib/image-error.ts";
 
 const CROP_MARGIN = 4;
 

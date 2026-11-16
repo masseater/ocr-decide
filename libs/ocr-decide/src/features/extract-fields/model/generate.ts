@@ -1,12 +1,12 @@
 import { Array as Arr, Effect, Option, Schema, Record as Rec, String as Str, pipe } from "effect";
 
-import { asPng, cropPng } from "./crop.ts";
-import { MISSING } from "./fragment.ts";
-import type { Extraction, Field, FieldValue, Fragment } from "./fragment.ts";
-import type { ImageError } from "./image-error.ts";
-import { ModelApi } from "./model-api.ts";
-import type { Part } from "./model-api.ts";
-import { ModelError } from "./model-error.ts";
+import { MISSING } from "#/entities/fragment/index.ts";
+import type { Extraction, Field, FieldValue, Fragment } from "#/entities/fragment/index.ts";
+import { asPng, cropPng } from "#/features/extract-fields/lib/crop.ts";
+import { ModelApi } from "#/shared/api/index.ts";
+import type { Part } from "#/shared/api/index.ts";
+import type { ImageError } from "#/shared/lib/image-error.ts";
+import { ModelError } from "#/shared/lib/model-error.ts";
 
 export const DEFAULT_GENERATOR_MODEL = "google/gemini-3.5-flash-lite";
 

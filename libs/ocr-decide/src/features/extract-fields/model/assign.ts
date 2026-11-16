@@ -1,9 +1,9 @@
 import { Array as Arr, Effect, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
-import { MISSING, stateOf } from "./fragment.ts";
-import type { Extraction, Field, FieldValue, Fragment } from "./fragment.ts";
-import { ModelApi } from "./model-api.ts";
-import type { ModelError } from "./model-error.ts";
+import { MISSING, stateOf } from "#/entities/fragment/index.ts";
+import type { Extraction, Field, FieldValue, Fragment } from "#/entities/fragment/index.ts";
+import { ModelApi } from "#/shared/api/index.ts";
+import type { ModelError } from "#/shared/lib/model-error.ts";
 
 export type Via = "choice" | "noul";
 

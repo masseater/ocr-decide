@@ -1,7 +1,7 @@
 import { Context } from "effect";
 import type { Effect } from "effect";
 
-import type { ModelError } from "./model-error.ts";
+import type { ModelError } from "#/shared/lib/model-error.ts";
 
 export type Part =
   | Readonly<{ type: "text"; text: string }>
@@ -41,4 +41,4 @@ export class ModelApi extends Context.Service<
       request: Readonly<{ model: string; parts: readonly Part[]; jsonSchema: object }>,
     ) => Effect.Effect<Generated, ModelError>;
   }
->()("@r_masseater/ocr-decide/model-api/ModelApi") {}
+>()("@r_masseater/ocr-decide/shared/api/model-api/ModelApi") {}

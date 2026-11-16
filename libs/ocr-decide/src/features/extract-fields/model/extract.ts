@@ -1,14 +1,15 @@
 import { Effect } from "effect";
 
+import type { Extraction, Field, Fragment } from "#/entities/fragment/index.ts";
+import { readFragments } from "#/features/extract-fields/api/ocr.ts";
+import type { ModelApi } from "#/shared/api/index.ts";
+import type { ImageError } from "#/shared/lib/image-error.ts";
+import type { ModelError } from "#/shared/lib/model-error.ts";
+import type { OcrError } from "#/shared/lib/ocr-error.ts";
+
 import { assignFields } from "./assign.ts";
 import type { DecisionModel } from "./assign.ts";
-import type { Extraction, Field, Fragment } from "./fragment.ts";
 import { extractFromImage, rereadLowConfidence } from "./generate.ts";
-import type { ImageError } from "./image-error.ts";
-import type { ModelApi } from "./model-api.ts";
-import type { ModelError } from "./model-error.ts";
-import type { OcrError } from "./ocr-error.ts";
-import { readFragments } from "./ocr.ts";
 
 export const METHODS = ["ocr-decision", "ocr-reread-decision", "image-generation"] as const;
 

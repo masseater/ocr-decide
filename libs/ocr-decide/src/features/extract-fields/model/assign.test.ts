@@ -1,11 +1,12 @@
 import { Effect, String as Str, Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
+import { INVOICE_FIELDS } from "#/entities/fragment/index.ts";
+import type { Extraction, Fragment } from "#/entities/fragment/index.ts";
+import { ModelApi } from "#/shared/api/index.ts";
+
 import { DECISION_MODELS, assignFields } from "./assign.ts";
 import type { DecisionModel } from "./assign.ts";
-import { INVOICE_FIELDS } from "./fields.ts";
-import type { Extraction, Fragment } from "./fragment.ts";
-import { ModelApi } from "./model-api.ts";
 
 const BOX = { x0: 0, y0: 0, x1: 1, y1: 1 } as const;
 
