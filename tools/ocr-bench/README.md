@@ -1,20 +1,13 @@
-# 日本語 OCR の比較
+# Japanese OCR comparison
 
-ocr-decide の前段に置く OCR を選ぶため、OCR エンジンと画像対応のモデルに日本語の画像を書き写させて比べた。画像は 2 種類ある。1 つは自前で描いた 24 枚で、明朝とゴシックの横書き、縦書き、和欧混植、難読漢字と旧字体、小さい文字、劣化したスキャン、手書き風フォントを 3 枚ずつ含む。もう 1 つは [JaWildText](https://huggingface.co/datasets/llm-jp/jawildtext)（Apache-2.0）から取った 60 枚で、横書きと縦書きの手書きノート、レシートの写真が 20 枚ずつある。
+This workspace compares how well OCR engines and image-capable models read Japanese, to choose the OCR that goes in front of the decision model.
 
-正確さは 1 から文字誤り率を引いた値を種類ごとに平均し、さらに平均した。文字 F1 は読む順番を無視し、文字の過不足だけを見た値である。
+Each of them transcribes Japanese images of two kinds. The first is 24 images drawn for the purpose, three each of horizontal text in Mincho, horizontal text in Gothic, vertical text, mixed Japanese and Latin text, rare kanji and old character forms, small text, degraded scans and handwriting-style fonts. The second is 60 images from [JaWildText](https://huggingface.co/datasets/llm-jp/jawildtext) (Apache-2.0), 20 each of horizontal handwritten notes, vertical handwritten notes and photos of receipts.
 
-| エンジン                    | 正確さ | 文字 F1 | 縦書き | 劣化したスキャン | 手書き（縦書き） | レシートの写真 | 1 枚の時間   |
-| --------------------------- | ------ | ------- | ------ | ---------------- | ---------------- | -------------- | ------------ |
-| Gemini 3.8 Flash            | 94%    | 99%     | 100%   | 100%             | 88%              | 72%            | 7.8 秒       |
-| Claude Haiku 5.5            | 94%    | 99%     | 100%   | 100%             | 87%              | 70%            | 3.6 秒       |
-| Gemini 3.5 Flash Lite       | 94%    | 99%     | 100%   | 100%             | 87%              | 68%            | 1.8 秒       |
-| Qwen3.8 Flash               | 93%    | 98%     | 100%   | 100%             | 88%              | 65%            | 10.8 秒      |
-| GPT-6 Luna                  | 92%    | 98%     | 100%   | 91%              | 80%              | 70%            | 35.5 秒      |
-| Surya OCR 2                 | 91%    | 97%     | 99%    | 100%             | 84%              | 69%            | 9.7 秒（M4） |
-| NDLOCR-Lite 1.3             | 86%    | 92%     | 100%   | 46%              | 75%              | 61%            | 1.1 秒       |
-| PaddleOCR 3.7（PP-OCRv6）   | 76%    | 94%     | 25%    | 96%              | 20%              | 63%            | 18.1 秒      |
-| Indra OCR 1.1               | 64%    | 69%     | 3%     | 64%              | 1%               | 53%            | 0.34 秒      |
-| Tesseract 5（tesseract.js） | 58%    | 75%     | 1%     | 64%              | 2%               | 24%            | 1.9 秒       |
+Accuracy is one minus the character error rate, averaged per kind of image and then averaged over the kinds. Character F1 ignores the reading order and looks only at missing and extra characters.
 
-種類ごとの全部の値は[比較のページ](https://masseater.dev/ocr-decide/ocr-engines)にある。
+Three vision models lead with 94% accuracy and 99% character F1: Gemini 3.8 Flash, Gemini 3.5 Flash Lite and one of the Claude Haiku class. They read vertical text and degraded scans at 100%, vertical handwriting at 87 to 88% and photos of receipts at 68 to 72%, in 1.8 to 7.8 seconds per image. Qwen3.8 Flash follows at 93% in 10.8 seconds, and GPT-6 Luna at 92%, with 91% on degraded scans and 35.5 seconds per image. The OCR engine Surya OCR 2 reaches 91% in 9.7 seconds on an M4 Mac. NDLOCR-Lite 1.3 reads at 86% in 1.1 seconds but only 46% of the degraded scans. PaddleOCR 3.7 reaches 76% and reads degraded scans at 96%, yet manages only 25% of vertical text and 20% of vertical handwriting. Indra OCR 1.1 (64%) and Tesseract 5 through tesseract.js (58%) read vertical text almost not at all, and Tesseract reads only 24% of the receipt photos.
+
+Indra OCR, NDLOCR-Lite, PaddleOCR and Surya run only in Python, so they are no longer measured and keep the numbers of their last run. The full values for every kind of image are on the [comparison page](https://masseater.dev/ocr-decide/ocr-engines).
+
+The measurements run as tasks of this workspace, such as `vp run -r ja:measure`. `invoice:render` and `ja:render` draw the images with [Playwright](https://playwright.dev) and a Chrome, and `CHROME_PATH` names the binary to use. `ja:prepare` fetches the JaWildText images. `invoice:measure` and `ja:measure` run the engines, the vision models through OpenRouter, so they need `OPENROUTER_API_KEY`, and `ja:measure` skips the pages that are already stored. `invoice:rescore` and `ja:rescore` recompute the scores from the stored outputs without asking any engine again.
