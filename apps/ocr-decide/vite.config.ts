@@ -1,5 +1,4 @@
-import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/workers-otel/lapse";
+import { pathSiteConfig } from "@r_masseater/cloudflare-site/run-tasks";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH, COPY } from "./src/config/index.ts";
@@ -10,5 +9,5 @@ export default mergeConfig(
     basePath: BASE_PATH,
     card: { name: COPY.title, description: messages.text("description"), face: "sans" },
   }),
-  defineConfig({ test: { isolate: false }, plugins: [lapse()] }),
+  defineConfig({ test: { isolate: false } }),
 );

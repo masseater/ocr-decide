@@ -1,5 +1,5 @@
-import type { LocalizedText } from "@masseater.dev/plover";
 import type { Run } from "@ocr-decide/measurements/schema";
+import type { LocalizedText } from "@r_masseater/plover";
 
 import { messages } from "#/messages.ts";
 import { percent, seconds } from "#/ui/index.ts";

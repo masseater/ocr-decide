@@ -1,6 +1,6 @@
-import type { LocalizedText } from "@masseater.dev/plover";
 import { DECISION_MODELS, DEFAULT_GENERATOR_MODEL, METHOD } from "@r_masseater/ocr-decide";
 import type { DecisionModel, Method } from "@r_masseater/ocr-decide";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { messages } from "#/messages.ts";

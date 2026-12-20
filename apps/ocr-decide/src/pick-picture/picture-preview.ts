@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Image } from "@masseater.dev/plover/ui";
-import type { VoidHtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Image } from "@r_masseater/plover/ui";
+import type { VoidHtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { Picture } from "#/extraction/index.ts";

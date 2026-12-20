@@ -1,5 +1,5 @@
-import { shown, verbatim } from "@masseater.dev/plover";
-import { Heading, Text, Main } from "@masseater.dev/plover/ui";
+import { shown, verbatim } from "@r_masseater/plover";
+import { Heading, Text, Main } from "@r_masseater/plover/ui";
 import { Array as Arr, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";

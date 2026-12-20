@@ -24,7 +24,6 @@
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-serif-jp": "catalog:",
     "@fontsource/zen-kurenaido": "catalog:",
-    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }

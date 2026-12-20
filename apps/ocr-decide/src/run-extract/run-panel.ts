@@ -1,4 +1,4 @@
-import { ApiKeyInput, Button, Cluster, Icon, Stack, Text } from "@masseater.dev/plover/ui";
+import { ApiKeyInput, Button, Cluster, Icon, Stack, Text } from "@r_masseater/plover/ui";
 import { Option } from "effect";
 import { Component } from "effect/ui";
 import type { View } from "effect/ui";

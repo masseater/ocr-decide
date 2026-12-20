@@ -14,7 +14,7 @@ import type { Part } from "./model-api.ts";
 export const PRODUCT_NAME = "ocr-decide";
 
 /** @hime5 ocr-decide.openrouter.repository-url */
-const REPOSITORY_URL = "https://github.com/masseater/masseater.dev";
+const REPOSITORY_URL = "https://github.com/masseater/ocr-decide";
 
 /** @hime5 ocr-decide.openrouter.question-id */
 const QUESTION_ID = "field";

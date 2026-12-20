@@ -1,4 +1,4 @@
-import { Button, Cluster, FileButton, Text } from "@masseater.dev/plover/ui";
+import { Button, Cluster, FileButton, Text } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";

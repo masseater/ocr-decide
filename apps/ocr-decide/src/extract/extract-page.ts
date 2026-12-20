@@ -1,4 +1,4 @@
-import { Heading, Main } from "@masseater.dev/plover/ui";
+import { Heading, Main } from "@r_masseater/plover/ui";
 import { Option, Schema } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";

@@ -1,6 +1,6 @@
-import { Access, Query } from "@masseater.dev/plover";
 import jaBenchJson from "@ocr-decide/measurements/ja-bench";
 import { JaBenchSummarySchema } from "@ocr-decide/measurements/ja-bench-schema";
+import { Access, Query } from "@r_masseater/plover";
 import { Effect, Schema } from "effect";
 
 /** @stability experimental */

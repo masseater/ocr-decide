@@ -1,5 +1,5 @@
-import { Access, Command } from "@masseater.dev/plover";
 import { INVOICE_FIELDS, extract, openRouterWithKey } from "@r_masseater/ocr-decide";
+import { Access, Command } from "@r_masseater/plover";
 import { Array as Arr, Duration, Effect, Layer, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 

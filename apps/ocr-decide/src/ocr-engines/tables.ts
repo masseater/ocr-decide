@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
 import type { EngineRun, JaBenchSummary } from "@ocr-decide/measurements/ja-bench-schema";
+import { verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { messages } from "#/messages.ts";

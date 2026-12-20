@@ -1,6 +1,6 @@
-import { Access, Query } from "@masseater.dev/plover";
 import { SummarySchema } from "@ocr-decide/measurements/schema";
 import summaryJson from "@ocr-decide/measurements/summary";
+import { Access, Query } from "@r_masseater/plover";
 import { Effect, Schema } from "effect";
 
 /** @stability experimental */

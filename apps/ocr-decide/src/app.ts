@@ -2,12 +2,12 @@ import {
   PathSiteStage,
   pathSitePages,
   pathSiteTheme,
-} from "@masseater.dev/cloudflare-account/path-site-pages";
-import { layout, page, pages, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText, PageHead } from "@masseater.dev/plover";
-import { NotFoundHeading, Main } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/cloudflare-site/path-site-pages";
 import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
+import { layout, page, pages, verbatim } from "@r_masseater/plover";
+import type { LocalizedText, PageHead } from "@r_masseater/plover";
+import { NotFoundHeading, Main } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute, BASE_PATH, COPY } from "#/config/index.ts";

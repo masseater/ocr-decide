@@ -12,14 +12,14 @@
     "receipt",
     "tanstack-intent"
   ],
-  "homepage": "https://github.com/masseater/masseater.dev/tree/main/libs/ocr-decide#readme",
+  "homepage": "https://github.com/masseater/ocr-decide/tree/main/libs/ocr-decide#readme",
   "bugs": {
-    "url": "https://github.com/masseater/masseater.dev/issues"
+    "url": "https://github.com/masseater/ocr-decide/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/masseater/masseater.dev.git",
+    "url": "git+https://github.com/masseater/ocr-decide.git",
     "directory": "libs/ocr-decide"
   },
   "files": [
@@ -41,7 +41,6 @@
     "tesseract.js": "catalog:"
   },
   "devDependencies": {
-    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "vite-plus": "catalog:stack"
