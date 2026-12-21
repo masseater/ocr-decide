@@ -1,8 +1,8 @@
-import { INVOICE_FIELDS, extract, openRouterWithKey } from "@r_masseater/ocr-decide";
 import { Access, Command } from "@r_masseater/plover";
 import { Array as Arr, Duration, Effect, Layer, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 
+import { INVOICE_FIELDS, extract, openRouterWithKey } from "#/extract-fields/index.ts";
 import { SourceSchema, WAYS, linesOf, pictureBytes } from "#/extraction/index.ts";
 import { RunPanelMessage } from "#/run-extract/messages.ts";
 

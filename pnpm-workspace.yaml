@@ -1,7 +1,5 @@
 packages:
   - apps/*
-  - libs/*
-  - tools/*
 
 registry: https://npm.flatt.tech/
 networkConcurrency: 8
@@ -102,8 +100,6 @@ permissions:
   "@r_masseater/node-repo":
     skills: true
   "@r_masseater/og-card":
-    skills: true
-  "@r_masseater/ocr-decide":
     skills: true
   "@r_masseater/plover":
     skills: true

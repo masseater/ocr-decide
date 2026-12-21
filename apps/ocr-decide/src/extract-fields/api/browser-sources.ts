@@ -1,0 +1,15 @@
+import tesseract from "tesseract.js/package.json" with { type: "json" };
+
+/** @hime5 ocr-decide.extract-fields.browser-sources.npm-cdn */
+const NPM_CDN = "https://cdn.jsdelivr.net/npm/";
+
+/** @hime5 ocr-decide.extract-fields.browser-sources.browser-sources */
+export const BROWSER_SOURCES = {
+  script: [
+    "'wasm-unsafe-eval'",
+    `${NPM_CDN}tesseract.js@v${tesseract.version}/dist/`,
+    `${NPM_CDN}tesseract.js-core@v${tesseract.version}/`,
+  ],
+  worker: ["blob:"],
+  connect: ["https://openrouter.ai", `${NPM_CDN}@tesseract.js-data/`],
+} as const;
