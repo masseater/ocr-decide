@@ -2,7 +2,7 @@
 
 ![OCR Decide logo](.github/logo.svg)
 
-OCR Decide reads the issuer, issue date, total, tax and registration number of an invoice or receipt from its image, for developers who need those fields as data, and its demo runs in the browser on [masseater.dev](https://masseater.dev). This repository holds the TypeScript library, which has its own README for installing it, the demo, and the benchmarks that measure how well the library and the OCR engines read Japanese.
+OCR Decide reads the issuer, issue date, total, tax and registration number of an invoice or receipt from its image, for developers who need those fields as data, and its demo runs in the browser on [masseater.dev](https://masseater.dev). This repository holds the demo, the TypeScript library behind it, which is not published to npm, and the benchmarks that measure how well the library and the OCR engines read Japanese.
 
 ## Usage
 
@@ -16,4 +16,4 @@ vp run -r invoice:measure
 
 The last command reads the 20 invoice images of the benchmark with both methods of the library, passing the image to a vision model and running OCR first and letting a decision model choose the line of each field, and writes the accuracy, time and cost of each method. It calls paid models, so it costs money.
 
-Every check of the repository runs through `vp run verify`. Each workspace has a README with its details.
+Every check of the repository runs through `vp run verify`. The README of the app has the details of the demo and the benchmarks.
