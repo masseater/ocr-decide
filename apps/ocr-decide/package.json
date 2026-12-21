@@ -42,6 +42,7 @@
     "@paper-design/shaders": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/og-card": "catalog:",
     "@r_masseater/quinvaro": "catalog:",
     "@resvg/resvg-js": "catalog:",
     "@rolldown/pluginutils": "catalog:",
@@ -58,6 +59,8 @@
     "oxfmt": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
+    "react": "catalog:",
+    "satori": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

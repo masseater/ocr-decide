@@ -1,4 +1,4 @@
-import { pathSiteConfig } from "@r_masseater/cloudflare-site/run-tasks";
+import { pathSiteConfig } from "@r_masseater/cloudflare-site/path-site-config";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH, COPY } from "./src/config/index.ts";
@@ -9,5 +9,13 @@ export default mergeConfig(
     basePath: BASE_PATH,
     card: { name: COPY.title, description: messages.text("description"), face: "sans" },
   }),
-  defineConfig({ test: { isolate: false } }),
+  defineConfig({
+    msch: {
+      devDependencies: {
+        "plover reads the OpenTelemetry packages as optional peers": { use: ["instrumentation"] },
+        "plover renders the pages at build time in Miniflare": { dependencies: ["miniflare"] },
+      },
+    },
+    test: { isolate: false },
+  }),
 );
