@@ -4,7 +4,7 @@ Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/skills](github:mas
 
 Each workspace has its own AGENTS.md describing it and the rules that apply only there. Read it before changing that workspace.
 
-This repository holds the library that reads invoices and receipts with OCR and a decision model, the browser demo of it, and the tools that measure OCR.
+This repository holds the browser demo that reads invoices and receipts with OCR and a decision model, and the commands that measure OCR.
 
 ## Tech stack
 

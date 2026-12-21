@@ -3,18 +3,18 @@ import {
   pathSitePages,
   pathSiteTheme,
 } from "@r_masseater/cloudflare-site/path-site-pages";
-import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
 import { layout, page, pages, verbatim } from "@r_masseater/plover";
 import type { LocalizedText, PageHead } from "@r_masseater/plover";
 import { NotFoundHeading, Main } from "@r_masseater/plover/ui";
 import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
+import { OcrEnginesPage } from "#/compare-ocr-engines/index.ts";
 import { AppRoute, BASE_PATH, COPY } from "#/config/index.ts";
+import { BROWSER_SOURCES } from "#/extract-fields/index.ts";
 import { ExtractPage } from "#/extract/index.ts";
-import { MeasurementsPage } from "#/measurements/index.ts";
+import { MeasurementsPage } from "#/measure-extraction/index.ts";
 import { messages } from "#/messages.ts";
-import { OcrEnginesPage } from "#/ocr-engines/index.ts";
 
 const headOf = (title: () => LocalizedText) => (): PageHead => ({
   title: title(),
