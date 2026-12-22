@@ -1,10 +1,4 @@
-export {
-  BROWSER_SOURCES,
-  ModelApi,
-  PRODUCT_NAME,
-  openRouter,
-  openRouterWithKey,
-} from "./api/index.ts";
+export { BROWSER_SOURCES, ModelApi, openRouter, openRouterWithKey } from "./api/index.ts";
 export { CUTOFF, DECISION_MODELS, assignFields } from "./assign.ts";
 export type { DecisionModel } from "./assign.ts";
 export { METHOD, METHODS, extract } from "./extract.ts";

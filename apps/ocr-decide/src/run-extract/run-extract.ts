@@ -1,4 +1,4 @@
-import { Access, Command } from "@r_masseater/plover";
+import { publicAccess, commandService } from "@r_masseater/plover";
 import { Array as Arr, Duration, Effect, Layer, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 
@@ -13,10 +13,10 @@ const reasonOf = (error: Readonly<{ message: string; reason?: string }>): string
   error.reason ?? error.message;
 
 /** @stability experimental */
-export class RunExtract extends Command.Service<RunExtract>()({
+export class RunExtract extends commandService<RunExtract>()({
   impact: "reversible",
   invalidates: () => [],
-  access: Access.public,
+  access: publicAccess(),
   args: {
     source: SourceSchema,
     apiKey: Schema.Redacted(Schema.String),

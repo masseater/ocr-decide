@@ -1,6 +1,8 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 
 import { messages } from "#/messages.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 ocr-decide.samples.samples

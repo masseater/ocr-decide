@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Effect, FileSystem, Schema } from "effect";
+import { Command } from "effect/cli";
 
 import { htmlOf, SyntheticPagesSchema } from "#/compare-ocr-engines/bench/index.ts";
 import { WORKSPACE, launchBrowser, screenshotOf } from "#/ocr-tooling.ts";
@@ -41,6 +41,8 @@ const render = Effect.gen(function* render() {
   );
 });
 
-export const runJaRender = (): void => {
-  render.pipe(Effect.scoped, runMain("ocr-decide-ja-render"));
-};
+/**
+ * @hime5 ocr-decide.compare-ocr-engines.ja-render-command.ja-render
+ * @internal
+ */
+export const jaRender = Command.make("render", {}, () => render.pipe(Effect.scoped));

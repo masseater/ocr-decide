@@ -2,7 +2,7 @@
 
 ![OCR Decide logo](.github/logo.svg)
 
-OCR Decide reads the issuer, issue date, total, tax and registration number of an invoice or receipt from its image, for developers who need those fields as data, and its demo runs in the browser on [masseater.dev](https://masseater.dev). This repository holds the demo, the TypeScript library behind it, which is not published to npm, and the benchmarks that measure how well the library and the OCR engines read Japanese.
+OCR Decide reads the issuer, issue date, total, tax and registration number of an invoice or receipt from its image, for developers who need those fields as data, and its demo runs in the browser on [masseater.dev](https://masseater.dev/ocr-decide/). This repository holds the demo, the TypeScript library behind it, which is not published to npm, and the benchmarks that measure how well the library and the OCR engines read Japanese.
 
 ## Usage
 

@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { messages } from "#/messages.ts";
@@ -7,6 +6,8 @@ import { dollars, percent, seconds } from "#/ui/index.ts";
 import type { Column } from "#/ui/index.ts";
 
 import type { EngineRun, JaBenchSummary } from "./ja-bench-schema.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 ocr-decide.compare-ocr-engines.ocr-engines.tables.second-digits */
 const SECOND_DIGITS = 2;

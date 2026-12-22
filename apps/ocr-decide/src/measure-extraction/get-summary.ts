@@ -1,12 +1,12 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 import { Effect, Schema } from "effect";
 
 import { SummarySchema } from "./summary-schema.ts";
 import summaryJson from "./summary.json" with { type: "json" };
 
 /** @stability experimental */
-export class GetSummary extends Query.Service<GetSummary>()({
-  access: Access.public,
+export class GetSummary extends queryService<GetSummary>()({
+  access: publicAccess(),
   success: SummarySchema,
   staleTime: "Infinity",
 }) {}

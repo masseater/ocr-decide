@@ -1,7 +1,9 @@
 import { formatNumber } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 
 import { messages } from "#/messages.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 ocr-decide.figures.cost-digits */
 const COST_DIGITS = 5;

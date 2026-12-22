@@ -29,10 +29,11 @@
         "name": "@effect/language-service",
         "diagnostics": false,
         "allowedExperimentalApis": [
-          "effect/ui",
-          "ocr-decide",
           "@r_masseater/cloudflare-site",
-          "@r_masseater/plover"
+          "@r_masseater/node-repo",
+          "@r_masseater/plover",
+          "effect/ui",
+          "ocr-decide"
         ],
         "allowedUnstableApis": [
           "@effect/ai-openrouter",

@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Effect, Equal, FileSystem, Option, Order, Schema, pipe } from "effect";
+import { Command } from "effect/cli";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { parquetReadObjects } from "hyparquet";
 import sharp from "sharp";
@@ -200,6 +200,8 @@ const prepare = Effect.gen(function* prepare() {
   yield* fs.writeFileString(MANIFEST, `${manifest}\n`);
 });
 
-export const runJaPrepare = (): void => {
-  runMain("ocr-decide-ja-prepare")(prepare);
-};
+/**
+ * @hime5 ocr-decide.compare-ocr-engines.ja-prepare-command.ja-prepare
+ * @internal
+ */
+export const jaPrepare = Command.make("prepare", {}, () => prepare);

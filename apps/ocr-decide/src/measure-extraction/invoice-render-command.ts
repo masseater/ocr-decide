@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Effect, FileSystem, Schema } from "effect";
+import { Command } from "effect/cli";
 
 import { htmlOf, DocumentsSchema } from "#/measure-extraction/measurement/index.ts";
 import { WORKSPACE, launchBrowser, screenshotOf } from "#/ocr-tooling.ts";
@@ -33,6 +33,8 @@ const render = Effect.gen(function* render() {
   );
 });
 
-export const runInvoiceRender = (): void => {
-  render.pipe(Effect.scoped, runMain("ocr-decide-invoice-render"));
-};
+/**
+ * @hime5 ocr-decide.measure-extraction.invoice-render-command.invoice-render
+ * @internal
+ */
+export const invoiceRender = Command.make("render", {}, () => render.pipe(Effect.scoped));
