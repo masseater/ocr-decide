@@ -1,5 +1,4 @@
 import { NativeSelect, SelectOption } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -15,7 +14,7 @@ export const WayField = <Msg>({
   html: Html.H<Msg>;
   way: string;
   onChange: (way: string) => Msg;
-}>): HtmlElement<Msg, "select"> =>
+}>): ReturnType<Html.H<Msg>["select"]["attr"]> =>
   NativeSelect(html, { label: messages.text("way") })
     .value(way)
     .on("change", ({ value }) => onChange(value))

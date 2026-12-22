@@ -1,4 +1,3 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Effect, Layer, Ref, Array as Arr, pipe } from "effect";
 import { Argument, Command } from "effect/cli";
 
@@ -6,7 +5,7 @@ import { ENGINES, Results, resultsLayer } from "#/compare-ocr-engines/bench/inde
 import type { Engine, Page } from "#/compare-ocr-engines/bench/index.ts";
 import { Reader, readerLayer } from "#/compare-ocr-engines/read-pages/index.ts";
 import { writeReport } from "#/compare-ocr-engines/report-bench/index.ts";
-import { PRODUCT_NAME, openRouter } from "#/extract-fields/index.ts";
+import { openRouter } from "#/extract-fields/index.ts";
 
 /** @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
@@ -82,9 +81,15 @@ const measure = Effect.fn(function* measure(names: readonly string[]) {
   yield* writeReport;
 });
 
-/** @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.command */
-const command = Command.make(
-  "ja-measure",
+/** @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.services */
+const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
+
+/**
+ * @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.ja-measure
+ * @internal
+ */
+export const jaMeasure = Command.make(
+  "measure",
   {
     engines: Argument.String("engine").pipe(
       Argument.withDescription("Engines to measure; every engine when none is named"),
@@ -92,14 +97,4 @@ const command = Command.make(
     ),
   },
   ({ engines }) => measure(engines),
-);
-
-/** @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.services */
-const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
-
-export const runJaMeasure = (): void => {
-  command.pipe(
-    Command.run({ version: "0.0.0" }),
-    runMainWith({ serviceName: `${PRODUCT_NAME}-ja-bench`, services }),
-  );
-};
+).pipe(Command.provide(services));

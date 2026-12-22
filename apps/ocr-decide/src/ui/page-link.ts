@@ -1,5 +1,4 @@
 import { Link, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
@@ -8,5 +7,6 @@ import { AppRoute } from "#/config/index.ts";
 export const PageLink = <Msg>({
   html,
   route,
-}: Readonly<{ html: Html.H<Msg>; route: typeof AppRoute.Type }>): HtmlElement<Msg, "a"> =>
-  Text(Link(html, { href: AppRoute.print(route) }), { size: "sm" });
+}: Readonly<{ html: Html.H<Msg>; route: typeof AppRoute.Type }>): ReturnType<
+  Html.H<Msg>["a"]["attr"]
+> => Text(Link(html, { href: AppRoute.print(route) }), { size: "sm" });

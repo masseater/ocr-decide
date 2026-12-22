@@ -1,9 +1,11 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { DECISION_MODELS, DEFAULT_GENERATOR_MODEL, METHOD } from "#/extract-fields/index.ts";
 import type { DecisionModel, Method } from "#/extract-fields/index.ts";
 import { messages } from "#/messages.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 ocr-decide.ways.way

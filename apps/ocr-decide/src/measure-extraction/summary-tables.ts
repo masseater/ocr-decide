@@ -1,4 +1,3 @@
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -13,7 +12,9 @@ import { tablesOf } from "./tables.ts";
 export const SummaryTables = <Msg>({
   html,
   summary,
-}: Readonly<{ html: Html.H<Msg>; summary: Summary }>): readonly HtmlElement<Msg, "section">[] =>
+}: Readonly<{ html: Html.H<Msg>; summary: Summary }>): readonly ReturnType<
+  Html.H<Msg>["section"]["attr"]
+>[] =>
   pipe(
     tablesOf(summary),
     Arr.map(({ id, title, columns }) =>

@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { messages } from "#/messages.ts";
@@ -8,6 +7,8 @@ import type { Column } from "#/ui/index.ts";
 
 import type { Run, Summary } from "./summary-schema.ts";
 import { rateIn, secondsOf } from "./summary.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 ocr-decide.measure-extraction.measurements.tables.run-column

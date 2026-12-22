@@ -1,7 +1,7 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Effect, Layer } from "effect";
+import { Command } from "effect/cli";
 
-import { PRODUCT_NAME, openRouter } from "#/extract-fields/index.ts";
+import { openRouter } from "#/extract-fields/index.ts";
 import {
   measureDocument,
   Results,
@@ -28,6 +28,10 @@ const measure = Effect.gen(function* measure() {
 /** @hime5 ocr-decide.measure-extraction.invoice-measure-command.services */
 const services = Layer.mergeAll(openRouter, resultsLayer);
 
-export const runInvoiceMeasure = (): void => {
-  runMainWith({ serviceName: `${PRODUCT_NAME}-measure`, services })(measure);
-};
+/**
+ * @hime5 ocr-decide.measure-extraction.invoice-measure-command.invoice-measure
+ * @internal
+ */
+export const invoiceMeasure = Command.make("measure", {}, () => measure).pipe(
+  Command.provide(services),
+);

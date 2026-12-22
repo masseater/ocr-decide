@@ -4,9 +4,7 @@ import {
   pathSiteTheme,
 } from "@r_masseater/cloudflare-site/path-site-pages";
 import { layout, page, pages, verbatim } from "@r_masseater/plover";
-import type { LocalizedText, PageHead } from "@r_masseater/plover";
 import { NotFoundHeading, Main } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { OcrEnginesPage } from "#/compare-ocr-engines/index.ts";
@@ -16,12 +14,16 @@ import { ExtractPage } from "#/extract/index.ts";
 import { MeasurementsPage } from "#/measure-extraction/index.ts";
 import { messages } from "#/messages.ts";
 
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
+
 const headOf = (title: () => LocalizedText) => (): PageHead => ({
   title: title(),
   description: messages.text("description"),
 });
 
-const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
+const NotFound = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["main"]["attr"]> =>
   Main(html, { width: "md" }).children(NotFoundHeading(html));
 
 /**
@@ -46,7 +48,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: headOf(() => messages.text("notFound")), view: NotFound },
   i18n: messages,
-  theme: pathSiteTheme,
+  theme: pathSiteTheme(),
   ...pathSitePages({
     basePath: BASE_PATH,
     name: COPY.title,

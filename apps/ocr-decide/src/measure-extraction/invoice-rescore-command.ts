@@ -1,5 +1,5 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Effect, Array as Arr, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { outcomeOf, Results, resultsLayer } from "#/measure-extraction/measure-documents/index.ts";
 
@@ -17,6 +17,10 @@ const rescore = Effect.gen(function* rescore() {
   });
 });
 
-export const runInvoiceRescore = (): void => {
-  runMainWith({ serviceName: "ocr-decide-invoice-rescore", services: resultsLayer })(rescore);
-};
+/**
+ * @hime5 ocr-decide.measure-extraction.invoice-rescore-command.invoice-rescore
+ * @internal
+ */
+export const invoiceRescore = Command.make("rescore", {}, () => rescore).pipe(
+  Command.provide(resultsLayer),
+);

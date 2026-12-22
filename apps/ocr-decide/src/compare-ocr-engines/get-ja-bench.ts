@@ -1,12 +1,12 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 import { Effect, Schema } from "effect";
 
 import { JaBenchSummarySchema } from "./ja-bench-schema.ts";
 import jaBenchJson from "./ja-bench.json" with { type: "json" };
 
 /** @stability experimental */
-export class GetJaBench extends Query.Service<GetJaBench>()({
-  access: Access.public,
+export class GetJaBench extends queryService<GetJaBench>()({
+  access: publicAccess(),
   success: JaBenchSummarySchema,
   staleTime: "Infinity",
 }) {}

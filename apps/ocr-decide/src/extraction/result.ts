@@ -1,11 +1,12 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Option, Array as Arr, Record as Rec, Schema, pipe } from "effect";
 
 import { INVOICE_FIELDS } from "#/extract-fields/index.ts";
 import type { FieldValue } from "#/extract-fields/index.ts";
 import { messages } from "#/messages.ts";
 import { dollars, seconds } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 ocr-decide.result.second-digits */
 const SECOND_DIGITS = 1;

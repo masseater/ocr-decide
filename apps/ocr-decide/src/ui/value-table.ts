@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import {
   Heading,
   Section,
@@ -10,9 +10,10 @@ import {
   TableRow,
   TableRowHead,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export interface Column<Row> {
@@ -37,7 +38,9 @@ const HeadingRow = <Msg, Row>({
   html,
   corner,
   columns,
-}: Pick<ValueTableOptions<Msg, Row>, "html" | "corner" | "columns">): HtmlElement<Msg, "thead"> => {
+}: Pick<ValueTableOptions<Msg, Row>, "html" | "corner" | "columns">): ReturnType<
+  Html.H<Msg>["thead"]["attr"]
+> => {
   const heads = pipe(
     columns,
     Arr.map(({ id, label }) => TableHead(html).key(id).children(label)),
@@ -50,7 +53,7 @@ const HeadingRow = <Msg, Row>({
 const DataRow = <Msg, Row>(
   { html, columns, rowKey, rowLabel }: ValueTableOptions<Msg, Row>,
   row: Row,
-): HtmlElement<Msg, "tr"> => {
+): ReturnType<Html.H<Msg>["tr"]["attr"]> => {
   const cells = pipe(
     columns,
     Arr.map(({ id, cell }) => TableCell(html, { mono: true }).key(id).children(cell(row))),
@@ -63,7 +66,7 @@ const DataRow = <Msg, Row>(
 /** @stability experimental */
 export const ValueTable = <Msg, Row>(
   options: ValueTableOptions<Msg, Row>,
-): HtmlElement<Msg, "section"> => {
+): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const { html, id, title, rows } = options;
   const titleId = html.id(`${id}-title`);
   const body = pipe(

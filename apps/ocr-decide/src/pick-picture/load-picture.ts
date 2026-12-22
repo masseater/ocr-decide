@@ -1,4 +1,4 @@
-import { Access, Command } from "@r_masseater/plover";
+import { publicAccess, commandService } from "@r_masseater/plover";
 import { Effect, Layer, Match, Predicate, Schema } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 
@@ -13,10 +13,10 @@ const urlOf = (source: Source): string =>
   );
 
 /** @stability experimental */
-export class LoadPicture extends Command.Service<LoadPicture>()({
+export class LoadPicture extends commandService<LoadPicture>()({
   impact: "reversible",
   invalidates: () => [],
-  access: Access.public,
+  access: publicAccess(),
   args: { name: Schema.String, source: SourceSchema },
   success: PicturePickerMessage,
   mode: "switch",
