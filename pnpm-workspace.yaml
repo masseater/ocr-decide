@@ -23,7 +23,7 @@ catalog:
   "@opentelemetry/api": 1.10.0
   "@opentelemetry/exporter-trace-otlp-http": 0.303.0
   "@r_masseater/cloudflare-site": 0.5.0
-  "@r_masseater/msch": 0.203.0
+  "@r_masseater/msch": 0.212.0
   "@r_masseater/node-repo": 0.20.1
   "@r_masseater/og-card": 0.4.0
   "@r_masseater/plover": 0.6.3
@@ -38,7 +38,6 @@ catalog:
   hyparquet: 1.35.3
   lucide: 1.96.0
   miniflare: 5.20261217.1
-  oxlint-tsgolint: 7.1.2000
   parse5: 8.1.1
   playwright-core: 1.66.1
   satori: 0.67.1
@@ -102,14 +101,11 @@ minimumReleaseAgeExclude:
   - "@distilled.cloud/*"
   - vite-plus
   - oxlint
-  - oxlint-tsgolint
-  - oxlint-plugin-eslint
   - oxfmt
   - tsrs
   - vitest
   - "@voidzero-dev/*"
   - "@oxlint/*"
-  - "@oxlint-tsgolint/*"
   - "@oxfmt/*"
   - "@oxc-project/*"
   - "@tsrs/*"
