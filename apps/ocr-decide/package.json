@@ -26,6 +26,7 @@
     "@effect/sql-d1": "catalog:stack",
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
+    "@fontsource-variable/roboto-flex": "catalog:",
     "@fontsource/klee-one": "catalog:",
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-serif-jp": "catalog:",
