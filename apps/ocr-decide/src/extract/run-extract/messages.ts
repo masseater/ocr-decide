@@ -1,8 +1,8 @@
 import { Array as Arr, Option, Redacted, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 
-import { LineSchema, PictureSchema, WAYS } from "#/extraction/index.ts";
-import type { Source } from "#/extraction/index.ts";
+import { LineSchema, PictureSchema, WAYS } from "#/extract/extraction/index.ts";
+import type { Source } from "#/extract/extraction/index.ts";
 
 /** @hime5 ocr-decide.messages.no-key */
 const NO_KEY = "";

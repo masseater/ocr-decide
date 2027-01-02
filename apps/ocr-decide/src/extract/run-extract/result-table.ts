@@ -2,7 +2,7 @@ import { Table, TableBody, TableCell, TableRow, TableRowHead, Text } from "@r_ma
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import type { Line } from "#/extraction/index.ts";
+import type { Line } from "#/extract/extraction/index.ts";
 import { messages } from "#/messages.ts";
 
 const ResultRow = <Msg>(

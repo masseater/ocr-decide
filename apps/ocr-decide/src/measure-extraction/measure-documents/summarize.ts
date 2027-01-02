@@ -1,9 +1,10 @@
 import { Array as Arr, Number as Num, Option, Record as Rec, pipe } from "effect";
 
 import { INVOICE_FIELDS } from "#/extract-fields/index.ts";
-import { CONDITIONS, KINDS, truthOf, isCorrect } from "#/measure-extraction/measurement/index.ts";
+import { KINDS, truthOf, isCorrect } from "#/measure-extraction/measurement/index.ts";
 import type { Document, FieldId } from "#/measure-extraction/measurement/index.ts";
 import type { Run } from "#/measure-extraction/summary-schema.ts";
+import { SCAN_CONDITIONS } from "#/scan-conditions.ts";
 
 import type { Outcome } from "./outcome.ts";
 
@@ -13,8 +14,8 @@ const KIND_LABELS = { receipt: "レシート", invoice: "請求書" } as const;
 /** @hime5 ocr-decide.measure-extraction.summarize.condition-labels */
 const CONDITION_LABELS = { clean: "", degraded: "（劣化）" } as const;
 
-/** @hime5 ocr-decide.measure-extraction.summarize.none */
-const NONE = 0;
+/** @hime5 ocr-decide.measure-extraction.summarize.unmeasured */
+const UNMEASURED = 0;
 
 /** @hime5 ocr-decide.measure-extraction.summarize.field-ids */
 const FIELD_IDS: readonly FieldId[] = pipe(
@@ -27,7 +28,7 @@ export const GROUPS = pipe(
   KINDS,
   Arr.flatMap((kind) =>
     pipe(
-      CONDITIONS,
+      SCAN_CONDITIONS,
       Arr.map((condition) => ({
         id: `${kind}-${condition}`,
         label: `${KIND_LABELS[kind]}${CONDITION_LABELS[condition]}`,
@@ -39,15 +40,15 @@ export const GROUPS = pipe(
 const groupOf = (document: Document): string => `${document.kind}-${document.condition}`;
 
 const rate = (hits: readonly boolean[]): number => {
-  if (hits.length === NONE) {
-    return NONE;
+  if (hits.length === UNMEASURED) {
+    return UNMEASURED;
   }
   return pipe(hits, Arr.filter(Boolean)).length / hits.length;
 };
 
 const average = (values: readonly number[]): number => {
-  if (values.length === NONE) {
-    return NONE;
+  if (values.length === UNMEASURED) {
+    return UNMEASURED;
   }
   return Num.sumAll(values) / values.length;
 };

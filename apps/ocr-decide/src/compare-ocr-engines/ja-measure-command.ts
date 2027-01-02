@@ -5,7 +5,7 @@ import { ENGINES, Results, resultsLayer } from "#/compare-ocr-engines/bench/inde
 import type { Engine, Page } from "#/compare-ocr-engines/bench/index.ts";
 import { Reader, readerLayer } from "#/compare-ocr-engines/read-pages/index.ts";
 import { writeReport } from "#/compare-ocr-engines/report-bench/index.ts";
-import { openRouter } from "#/extract-fields/index.ts";
+import { measureGateway, modelApiLayer } from "#/extract-fields/index.ts";
 
 /** @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
@@ -82,7 +82,10 @@ const measure = Effect.fn(function* measure(names: readonly string[]) {
 });
 
 /** @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.services */
-const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
+const services = Layer.mergeAll(
+  readerLayer.pipe(Layer.provide(modelApiLayer), Layer.provide(measureGateway)),
+  resultsLayer,
+);
 
 /**
  * @hime5 ocr-decide.compare-ocr-engines.ja-measure-command.ja-measure

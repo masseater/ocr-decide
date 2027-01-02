@@ -1,7 +1,7 @@
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
 
-import { PictureSchema } from "#/extraction/index.ts";
+import { PictureSchema } from "#/extract/extraction/index.ts";
 
 /**
  * @hime5 ocr-decide.pick-picture.message

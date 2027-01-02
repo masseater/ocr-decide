@@ -6,12 +6,16 @@ import { Effect } from "effect";
 import { APP_NAME, requireAppPrefix } from "./src/app-name.ts";
 import { BASE_PATH } from "./src/config/index.ts";
 
+/** @hime5 ocr-decide.alchemy-run.web-env */
+export type WebEnv = Readonly<{ AI: Ai }>;
+
 export default Stack(
   APP_NAME,
   tracedStackProps(),
   Effect.gen(function* stack() {
-    const { url } = yield* ploverPathSite(BASE_PATH);
+    const site = yield* ploverPathSite(BASE_PATH);
+    yield* site.bind("Models", { bindings: [{ type: "ai", name: "AI" }] });
     yield* requireAppPrefix;
-    return { url };
+    return { url: site.url };
   }),
 );

@@ -1,14 +1,10 @@
-import {
-  PathSiteStage,
-  pathSitePages,
-  pathSiteTheme,
-} from "@r_masseater/cloudflare-site/path-site-pages";
+import { PathSiteStage } from "@r_masseater/cloudflare-site/path-site-pages";
 import { layout, page, pages, verbatim } from "@r_masseater/plover";
 import { NotFoundHeading, Main } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { OcrEnginesPage } from "#/compare-ocr-engines/index.ts";
-import { AppRoute, BASE_PATH, COPY } from "#/config/index.ts";
+import { AppRoute, COPY } from "#/config/index.ts";
 import { BROWSER_SOURCES } from "#/extract-fields/index.ts";
 import { ExtractPage } from "#/extract/index.ts";
 import { MeasurementsPage } from "#/measure-extraction/index.ts";
@@ -48,17 +44,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: headOf(() => messages.text("notFound")), view: NotFound },
   i18n: messages,
-  theme: pathSiteTheme(),
-  ...pathSitePages({
-    basePath: BASE_PATH,
-    name: COPY.title,
-    indexed: false,
-    routes: ["/", "/measurements", "/ocr-engines"],
-  }),
+  published: true,
   csp: BROWSER_SOURCES,
-  prerender: [
-    AppRoute.print(AppRoute.Extract()),
-    AppRoute.print(AppRoute.Measurements()),
-    AppRoute.print(AppRoute.OcrEngines()),
-  ],
+  prerender: ["/", "/measurements", "/ocr-engines"],
 });

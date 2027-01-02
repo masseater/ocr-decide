@@ -11,5 +11,5 @@ export const BROWSER_SOURCES = {
     `${NPM_CDN}tesseract.js-core@v${tesseract.version}/`,
   ],
   worker: ["blob:"],
-  connect: ["https://openrouter.ai", `${NPM_CDN}@tesseract.js-data/`],
+  connect: [`${NPM_CDN}@tesseract.js-data/`],
 } as const;

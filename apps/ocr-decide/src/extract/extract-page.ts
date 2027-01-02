@@ -3,11 +3,11 @@ import { Option, Schema } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { WayField } from "#/choose-way/index.ts";
 import { COPY } from "#/config/index.ts";
-import { DIRECT, PictureSchema } from "#/extraction/index.ts";
-import { PicturePicker, PicturePreview } from "#/pick-picture/index.ts";
-import { RunPanel } from "#/run-extract/index.ts";
+import { WayField } from "#/extract/choose-way/index.ts";
+import { DIRECT, PictureSchema } from "#/extract/extraction/index.ts";
+import { PicturePicker, PicturePreview } from "#/extract/pick-picture/index.ts";
+import { RunPanel } from "#/extract/run-extract/index.ts";
 
 import { ExtractLinks } from "./extract-links.ts";
 

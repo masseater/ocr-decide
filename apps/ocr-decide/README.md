@@ -1,10 +1,10 @@
 # OCR Decide demo
 
-The demo runs in the browser at [masseater.dev/ocr-decide](https://masseater.dev/ocr-decide/).
+The demo runs at [masseater.dev/ocr-decide](https://masseater.dev/ocr-decide/).
 
 Open an image of an invoice or a receipt in it, and it reads the fields with the two methods side by side: passing the image to a vision model, and running OCR first and letting a decision model choose the line of each field. The same site shows the measurements of both methods and a [comparison of OCR engines](https://masseater.dev/ocr-decide/ocr-engines) on Japanese text.
 
-The demo has no server of its own. You enter your own OpenRouter key, so no server keeps or receives it. Run `vp dev` in this directory to start it locally.
+The OCR runs in your browser, and you enter your own OpenRouter key for the models. For each call, the browser sends the key and the text or image to the Worker of the site, which passes them to OpenRouter through [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/). The Worker does not store the key, and the gateway records the model, time and cost of a call without the text or image. Run `vp dev` in this directory to start it locally.
 
 ## Japanese OCR comparison
 
@@ -18,4 +18,4 @@ Three vision models lead with 94% accuracy and 99% character F1: Gemini 3.8 Flas
 
 Indra OCR, NDLOCR-Lite, PaddleOCR and Surya run only in Python, so they are no longer measured and keep the numbers of their last run. The full values for every kind of image are on the [comparison page](https://masseater.dev/ocr-decide/ocr-engines).
 
-The measurements run as tasks of this workspace, such as `vp run ja:measure`. `invoice:render` and `ja:render` draw the images with [Playwright](https://playwright.dev) and a Chrome, and `CHROME_PATH` names the binary to use. `ja:prepare` fetches the JaWildText images. `invoice:measure` and `ja:measure` run the engines, the vision models through OpenRouter, so they need `OPENROUTER_API_KEY`, and `ja:measure` skips the pages that are already stored. `invoice:rescore` and `ja:rescore` recompute the scores from the stored outputs without asking any engine again.
+The measurements run as tasks of this workspace, such as `vp run ja:measure`. `invoice:render` and `ja:render` draw the images with [Playwright](https://playwright.dev) and a Chrome, and `CHROME_PATH` names the binary to use. `ja:prepare` fetches the JaWildText images. `invoice:measure` and `ja:measure` run the engines, the vision models through AI Gateway and OpenRouter, so they need `OPENROUTER_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` and a `CLOUDFLARE_API_TOKEN` with the AI Gateway Run permission, and `ja:measure` skips the pages that are already stored. `invoice:rescore` and `ja:rescore` recompute the scores from the stored outputs without asking any engine again.

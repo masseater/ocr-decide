@@ -4,8 +4,8 @@ import { Command } from "effect/cli";
 import { htmlOf, SyntheticPagesSchema } from "#/compare-ocr-engines/bench/index.ts";
 import { WORKSPACE, launchBrowser, screenshotOf } from "#/ocr-tooling.ts";
 
-/** @hime5 ocr-decide.compare-ocr-engines.ja-render-command.data */
-const DATA = new URL("./data/", WORKSPACE);
+/** @hime5 ocr-decide.compare-ocr-engines.ja-render-command.pages-directory */
+const PAGES_DIRECTORY = new URL("./data/", WORKSPACE);
 
 /** @hime5 ocr-decide.compare-ocr-engines.ja-render-command.drafts */
 const DRAFTS = new URL("./.cache/html/", WORKSPACE);
@@ -20,7 +20,7 @@ const SCALE = { clean: 2, small: 1, degraded: 1 } as const;
 const render = Effect.gen(function* render() {
   const fs = yield* FileSystem.FileSystem;
   const pages = yield* fs
-    .readFileString(new URL("./synthetic.json", DATA).pathname)
+    .readFileString(new URL("./synthetic.json", PAGES_DIRECTORY).pathname)
     .pipe(Effect.flatMap(Schema.decodeEffect(SyntheticPagesSchema)));
   yield* fs.makeDirectory(DRAFTS.pathname, { recursive: true });
   const browser = yield* launchBrowser;
@@ -35,7 +35,7 @@ const render = Effect.gen(function* render() {
             Effect.andThen(Effect.promise(() => tab.evaluate("document.fonts.ready"))),
           ),
         );
-        yield* fs.writeFile(new URL(`synthetic/${page.id}.png`, DATA).pathname, image);
+        yield* fs.writeFile(new URL(`synthetic/${page.id}.png`, PAGES_DIRECTORY).pathname, image);
       }).pipe(Effect.withSpan("ocr-ja-bench.render", { attributes: { id: page.id } })),
     ONE_AT_A_TIME,
   );

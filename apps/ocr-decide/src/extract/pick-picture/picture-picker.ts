@@ -3,14 +3,11 @@ import { Array as Arr, Option, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { SAMPLES } from "#/extraction/index.ts";
+import { SAMPLES } from "#/extract/extraction/index.ts";
 import { messages } from "#/messages.ts";
-import { LoadPicture, loadPictureLive } from "#/pick-picture/load-picture.ts";
-import {
-  PicturePickerEvents,
-  PicturePickerMessage,
-  PicturePickerStatus,
-} from "#/pick-picture/messages.ts";
+
+import { LoadPicture, loadPictureLive } from "./load-picture.ts";
+import { PicturePickerEvents, PicturePickerMessage, PicturePickerStatus } from "./messages.ts";
 
 const statusText = PicturePickerStatus.match({
   None: () => "",

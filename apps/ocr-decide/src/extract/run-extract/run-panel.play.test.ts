@@ -3,11 +3,11 @@ import { Effect, Layer, Option } from "effect";
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing";
 import { TestHost } from "effect/ui/testing";
 
-import { DIRECT } from "#/extraction/index.ts";
+import { DIRECT } from "#/extract/extraction/index.ts";
 import { messages } from "#/messages.ts";
-import { RunPanelMessage } from "#/run-extract/messages.ts";
-import { RunExtract } from "#/run-extract/run-extract.ts";
 
+import { RunPanelMessage } from "./messages.ts";
+import { RunExtract } from "./run-extract.ts";
 import { RunPanelNoDeps } from "./run-panel.ts";
 
 /** @hime5 ocr-decide.run-panel.test.props */

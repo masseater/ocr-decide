@@ -2,6 +2,10 @@ import { Schema } from "effect";
 
 import { CategoryIdSchema } from "#/compare-ocr-engines/ja-bench-schema.ts";
 import type { CategoryId } from "#/compare-ocr-engines/ja-bench-schema.ts";
+import { SCAN_CONDITIONS } from "#/scan-conditions.ts";
+
+/** @hime5 ocr-decide.compare-ocr-engines.page.page-conditions */
+const PAGE_CONDITIONS = [...SCAN_CONDITIONS, "small"] as const;
 
 /** @hime5 ocr-decide.compare-ocr-engines.page.synthetic-page-schema */
 const SyntheticPageSchema = Schema.Struct({
@@ -9,7 +13,7 @@ const SyntheticPageSchema = Schema.Struct({
   category: CategoryIdSchema,
   font: Schema.String,
   writing: Schema.Literals(["horizontal", "vertical"]),
-  condition: Schema.Literals(["clean", "small", "degraded"]),
+  condition: Schema.Literals(PAGE_CONDITIONS),
   tilt: Schema.optional(Schema.Finite),
   lines: Schema.Array(Schema.String),
 });

@@ -20,11 +20,11 @@ import { GROUPS, summarize } from "./summarize.ts";
 /** @hime5 ocr-decide.measure-extraction.report.indent */
 const INDENT = { space: 2 } as const;
 
-/** @hime5 ocr-decide.measure-extraction.report.data */
-const DATA = new URL("./data/", WORKSPACE);
+/** @hime5 ocr-decide.measure-extraction.report.invoices-directory */
+const INVOICES_DIRECTORY = new URL("./data/", WORKSPACE);
 
 /** @hime5 ocr-decide.measure-extraction.report.documents */
-const DOCUMENTS = new URL("./documents.json", DATA).pathname;
+const DOCUMENTS = new URL("./documents.json", INVOICES_DIRECTORY).pathname;
 
 /** @hime5 ocr-decide.measure-extraction.report.details */
 const DETAILS = new URL("./results/details.json", WORKSPACE).pathname;
@@ -72,7 +72,8 @@ const summaryOf = (report: Report): Effect.Effect<string, ResultsError> =>
     Effect.mapError(asResultsError),
   );
 
-const imagePath = (document: Document): string => new URL(`${document.id}.png`, DATA).pathname;
+const imagePath = (document: Document): string =>
+  new URL(`${document.id}.png`, INVOICES_DIRECTORY).pathname;
 
 const encodeDetails = (outcomes: readonly Outcome[]): Effect.Effect<string, ResultsError> =>
   Schema.encodeEffect(DetailsSchema)(

@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Result, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Number as Num, Result, Schema, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import { decode, encode } from "fast-png";
 import { expect, test } from "vite-plus/test";
@@ -26,11 +26,8 @@ const JPEG = pipe(Base64.decode("/9j/4AAQSkZJRgABAQAAAQABAAA="), Result.getOrThr
 /** @hime5 ocr-decide.extract-fields.generate.test.step */
 const STEP = 15_000;
 
-/** @hime5 ocr-decide.extract-fields.generate.test.first */
-const FIRST = 1;
-
 /** @hime5 ocr-decide.extract-fields.generate.test.deep */
-const DEEP = Arr.makeBy(SIZE.width * SIZE.height, (index) => (index + FIRST) * STEP);
+const DEEP = Arr.makeBy(SIZE.width * SIZE.height, (index) => Num.increment(index) * STEP);
 
 /** @hime5 ocr-decide.extract-fields.generate.test.deep-samples */
 const DEEP_SAMPLES = Uint16Array.from(DEEP);
@@ -41,14 +38,14 @@ const DEEP_PNG = encode({ ...SIZE, data: DEEP_SAMPLES, channels: 1, depth: 16 })
 /** @hime5 ocr-decide.extract-fields.generate.test.full */
 const FULL = 255;
 
-/** @hime5 ocr-decide.extract-fields.generate.test.none */
-const NONE = 0;
+/** @hime5 ocr-decide.extract-fields.generate.test.dark */
+const DARK = 0;
 
 /** @hime5 ocr-decide.extract-fields.generate.test.red */
-const RED = [FULL, NONE, NONE];
+const RED = [FULL, DARK, DARK];
 
 /** @hime5 ocr-decide.extract-fields.generate.test.blue */
-const BLUE = [NONE, NONE, FULL];
+const BLUE = [DARK, DARK, FULL];
 
 /** @hime5 ocr-decide.extract-fields.generate.test.index */
 const INDEX = { red: 0, blue: 1 } as const;

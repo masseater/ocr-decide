@@ -1,10 +1,17 @@
-import { publicAccess, commandService } from "@r_masseater/plover";
-import { Array as Arr, Duration, Effect, Layer, Redacted, Schema, pipe } from "effect";
+import { publicAccess, commandService, lineSchema } from "@r_masseater/plover";
+import { Array as Arr, Duration, Effect, Layer, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 
-import { INVOICE_FIELDS, extract, openRouterWithKey } from "#/extract-fields/index.ts";
-import { SourceSchema, WAYS, linesOf, pictureBytes } from "#/extraction/index.ts";
-import { RunPanelMessage } from "#/run-extract/messages.ts";
+import {
+  AskModel,
+  INVOICE_FIELDS,
+  extract,
+  gatewayWithKey,
+  modelApiLayer,
+} from "#/extract-fields/index.ts";
+import { SourceSchema, WAYS, linesOf, pictureBytes } from "#/extract/extraction/index.ts";
+
+import { RunPanelMessage } from "./messages.ts";
 
 /** @hime5 ocr-decide.run-extract.unknown-way */
 const UNKNOWN_WAY = { message: "unknown way" } as const;
@@ -19,11 +26,13 @@ export class RunExtract extends commandService<RunExtract>()({
   access: publicAccess(),
   args: {
     source: SourceSchema,
-    apiKey: Schema.Redacted(Schema.String),
-    way: Schema.String,
+    apiKey: Schema.Redacted(lineSchema({ max: 500 })),
+    way: lineSchema({ max: 100 }),
   },
   success: RunPanelMessage,
   mode: "switch",
+  optimistic: false,
+  notice: { success: "none" },
 }) {}
 
 /**
@@ -33,8 +42,9 @@ export class RunExtract extends commandService<RunExtract>()({
 export const runExtractLayer = RunExtract.toLayer(
   Effect.gen(function* build() {
     const client = yield* HttpClient.HttpClient;
-    return ({ source, apiKey, way }): Effect.Effect<typeof RunPanelMessage.Type> =>
-      Effect.gen(function* run() {
+    const ask = yield* AskModel;
+    return Effect.fn(
+      function* run({ source, apiKey, way }) {
         const found = yield* pipe(
           WAYS,
           Arr.findFirst(({ key }) => key === way),
@@ -44,7 +54,10 @@ export const runExtractLayer = RunExtract.toLayer(
         const bytes = yield* pictureBytes(source).pipe(
           Effect.provideService(HttpClient.HttpClient, client),
         );
-        const context = yield* apiKey.pipe(Redacted.value, openRouterWithKey, Layer.build);
+        const context = yield* modelApiLayer.pipe(
+          Layer.provide(gatewayWithKey(ask, apiKey)),
+          Layer.build,
+        );
         const [elapsed, { values, costUsd }] = yield* extract({
           image: bytes,
           fields: INVOICE_FIELDS,
@@ -52,13 +65,13 @@ export const runExtractLayer = RunExtract.toLayer(
           model: found.model,
         }).pipe(Effect.timed, Effect.provideContext(context));
         return linesOf({ values, costUsd, seconds: Duration.toSeconds(elapsed) });
-      }).pipe(
-        Effect.scoped,
-        Effect.match({
-          onSuccess: (lines) => RunPanelMessage.SucceededExtract({ lines }),
-          onFailure: (error) => RunPanelMessage.FailedExtract({ reason: reasonOf(error) }),
-        }),
-      );
+      },
+      Effect.scoped,
+      Effect.match({
+        onSuccess: (lines) => RunPanelMessage.SucceededExtract({ lines }),
+        onFailure: (error) => RunPanelMessage.FailedExtract({ reason: reasonOf(error) }),
+      }),
+    );
   }),
 );
 

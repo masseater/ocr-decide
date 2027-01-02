@@ -1,16 +1,15 @@
 import { Option, Schema } from "effect";
 
+import { SCAN_CONDITIONS } from "#/scan-conditions.ts";
+
 /** @hime5 ocr-decide.measure-extraction.sample.kinds */
 export const KINDS = ["receipt", "invoice"] as const;
-
-/** @hime5 ocr-decide.measure-extraction.sample.conditions */
-export const CONDITIONS = ["clean", "degraded"] as const;
 
 /** @hime5 ocr-decide.measure-extraction.sample.document-schema */
 const DocumentSchema = Schema.Struct({
   id: Schema.String,
   kind: Schema.Literals(KINDS),
-  condition: Schema.Literals(CONDITIONS),
+  condition: Schema.Literals(SCAN_CONDITIONS),
   truth: Schema.Record(Schema.String, Schema.String),
   recipient: Schema.String,
   phone: Schema.String,

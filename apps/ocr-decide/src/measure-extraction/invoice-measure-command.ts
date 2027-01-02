@@ -1,7 +1,7 @@
 import { Effect, Layer } from "effect";
 import { Command } from "effect/cli";
 
-import { openRouter } from "#/extract-fields/index.ts";
+import { measureGateway, modelApiLayer } from "#/extract-fields/index.ts";
 import {
   measureDocument,
   Results,
@@ -26,7 +26,7 @@ const measure = Effect.gen(function* measure() {
 });
 
 /** @hime5 ocr-decide.measure-extraction.invoice-measure-command.services */
-const services = Layer.mergeAll(openRouter, resultsLayer);
+const services = Layer.mergeAll(modelApiLayer.pipe(Layer.provide(measureGateway)), resultsLayer);
 
 /**
  * @hime5 ocr-decide.measure-extraction.invoice-measure-command.invoice-measure

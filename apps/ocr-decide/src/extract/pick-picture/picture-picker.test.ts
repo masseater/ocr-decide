@@ -2,13 +2,8 @@ import { assert, it } from "@effect/vitest";
 import { Effect, Option } from "effect";
 import { Story } from "effect/ui/testing";
 
-import { LoadPicture } from "#/pick-picture/load-picture.ts";
-import {
-  PicturePickerEvents,
-  PicturePickerMessage,
-  PicturePickerStatus,
-} from "#/pick-picture/messages.ts";
-
+import { LoadPicture } from "./load-picture.ts";
+import { PicturePickerEvents, PicturePickerMessage, PicturePickerStatus } from "./messages.ts";
 import { PicturePickerNoDeps } from "./picture-picker.ts";
 
 /** @hime5 ocr-decide.picture-picker.test.picture */

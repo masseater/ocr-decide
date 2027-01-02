@@ -1,4 +1,3 @@
-import type { Answer } from "@effect/ai-openrouter/OpenRouterSchema";
 import { Array as Arr, Effect, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import { ModelApi } from "#/extract-fields/api/index.ts";
@@ -7,7 +6,8 @@ import type { Extraction, Field, FieldValue, Fragment } from "#/extract-fields/f
 
 import type { ModelError } from "./model-error.ts";
 
-export type Via = Extract<(typeof Answer.Type)["type"], "choice" | "noul">;
+/** @hime5 ocr-decide.extract-fields.assign.via */
+export type Via = "choice" | "noul";
 
 /** @hime5 ocr-decide.extract-fields.assign.decision-model */
 export interface DecisionModel {

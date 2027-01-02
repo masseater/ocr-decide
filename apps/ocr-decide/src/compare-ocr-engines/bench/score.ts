@@ -13,8 +13,8 @@ const HARMONIC = 2;
 /** @hime5 ocr-decide.compare-ocr-engines.score.bmp-private-use */
 const BMP_PRIVATE_USE = 57_344;
 
-/** @hime5 ocr-decide.compare-ocr-engines.bench-score.pair */
-export interface Pair {
+/** @hime5 ocr-decide.compare-ocr-engines.bench-score.transcription */
+export interface Transcription {
   readonly answer: string;
   readonly truth: string;
 }
@@ -33,7 +33,7 @@ const codesFor = (characters: readonly string[]): Readonly<Record<string, string
     ),
   );
 
-export const accuracyOf = ({ answer, truth }: Pair): number => {
+export const accuracyOf = ({ answer, truth }: Transcription): number => {
   const expected = charactersOf(truth);
   if (expected.length === NOTHING) {
     return PERFECT;
@@ -66,7 +66,7 @@ const overlapOf = (actual: Counts, expected: Counts): number => {
   return matched;
 };
 
-export const charF1Of = ({ answer, truth }: Pair): number => {
+export const charF1Of = ({ answer, truth }: Transcription): number => {
   const expected = charactersOf(truth);
   const actual = charactersOf(answer);
   const matched = overlapOf(countsOf(actual), countsOf(expected));
