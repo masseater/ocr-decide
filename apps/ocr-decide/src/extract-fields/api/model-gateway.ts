@@ -5,7 +5,7 @@ import type { ModelError } from "#/extract-fields/model-error.ts";
 
 /** @hime5 ocr-decide.extract-fields.model-gateway.endpoint */
 export const ENDPOINT = {
-  decisions: "alpha/decisions",
+  decisions: "v1/decisions",
   completions: "v1/chat/completions",
 } as const;
 
