@@ -58,11 +58,15 @@ export const runExtractLayer = RunExtract.toLayer(
           Layer.provide(gatewayWithKey(ask, apiKey)),
           Layer.build,
         );
+        const { default: workerPath } = yield* Effect.promise(
+          () => import("./ocr-worker.ts?worker&url"),
+        );
         const [elapsed, { values, costUsd }] = yield* extract({
           image: bytes,
           fields: INVOICE_FIELDS,
           method: found.method,
           model: found.model,
+          worker: { workerPath, workerBlobURL: false },
         }).pipe(Effect.timed, Effect.provideContext(context));
         return linesOf({ values, costUsd, seconds: Duration.toSeconds(elapsed) });
       },

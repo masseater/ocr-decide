@@ -10,6 +10,7 @@ import type { ImageError } from "./image-error.ts";
 import type { ModelError } from "./model-error.ts";
 import type { OcrError } from "./ocr-error.ts";
 import { readFragments } from "./ocr.ts";
+import type { OcrOptions } from "./ocr.ts";
 
 /** @hime5 ocr-decide.extract-fields.extract.methods-by-name */
 export const METHOD = {
@@ -32,6 +33,7 @@ export interface ExtractRequest {
   readonly fields: readonly Field[];
   readonly method: Method;
   readonly model: DecisionModel;
+  readonly worker: NonNullable<OcrOptions["worker"]>;
 }
 
 /** @hime5 ocr-decide.extract-fields.extract.no-cost */
@@ -53,8 +55,8 @@ const correct = (
 };
 
 const decide = Effect.fn(function* decide(request: ExtractRequest, reread: boolean) {
-  const { image, fields, model } = request;
-  const read = yield* readFragments({ image });
+  const { image, fields, model, worker } = request;
+  const read = yield* readFragments({ image, worker });
   const corrected = yield* correct(reread, image, read);
   const assigned = yield* assignFields({ fragments: corrected.fragments, fields, model });
   const extraction: Extraction = {
