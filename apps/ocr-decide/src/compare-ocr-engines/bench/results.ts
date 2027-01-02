@@ -64,8 +64,8 @@ const SUMMARY = new URL("./src/compare-ocr-engines/ja-bench.json", WORKSPACE).pa
 /** @hime5 ocr-decide.compare-ocr-engines.results.summary-json */
 const SummaryJson = Schema.fromJsonString(JaBenchSummarySchema, INDENT);
 
-/** @hime5 ocr-decide.compare-ocr-engines.results.empty */
-const EMPTY: readonly Reading[] = [];
+/** @hime5 ocr-decide.compare-ocr-engines.results.unread */
+const UNREAD: readonly Reading[] = [];
 
 const resultsPath = (engine: string): string => pathOf(`results/${fileNameOf(engine)}`);
 
@@ -102,8 +102,8 @@ const makeResults = Effect.gen(function* makeResults() {
     read: (engine) =>
       fs.readFileString(resultsPath(engine.id)).pipe(
         Effect.flatMap(Schema.decodeEffect(EngineResultsJson)),
-        Effect.catchTag("PlatformError", () =>
-          Effect.succeed({ engine: engine.id, machine: "", readings: EMPTY }),
+        Effect.catchReason("PlatformError", "NotFound", () =>
+          Effect.succeed({ engine: engine.id, machine: "", readings: UNREAD }),
         ),
         Effect.mapError(asResultsError),
       ),

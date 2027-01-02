@@ -1,5 +1,10 @@
+/// <reference path="../../node_modules/.plover/site-config.d.ts" />
+
+import type { AppRoute as routes } from "#/config/index.ts";
+import type { AskModelLive as server0 } from "#/extract-fields/api/ask-model.server.ts";
+import type { AskModel as service0 } from "#/extract-fields/api/ask-model.ts";
+
 import type { app } from "#/app.ts";
-import type { theme } from "#/theme.ts";
 
 import type { server } from "@r_masseater/plover/worker";
 
@@ -8,9 +13,9 @@ export type { Register } from "@r_masseater/plover/register";
 
 declare module "@r_masseater/plover/register" {
   interface Register {
-    readonly remote: never;
-    readonly server: never;
-    readonly theme: typeof theme;
+    readonly remote: typeof service0;
+    readonly server: typeof server0;
+    readonly routes: typeof routes;
   }
 }
 

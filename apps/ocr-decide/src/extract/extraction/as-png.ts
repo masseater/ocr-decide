@@ -3,6 +3,9 @@ import { Effect, Schema } from "effect";
 /** @hime5 ocr-decide.as-png.png */
 const PNG = "image/png";
 
+/** @hime5 ocr-decide.as-png.largest-png */
+const LARGEST_PNG = 9_000_000;
+
 /** @hime5 ocr-decide.as-png.longest-side */
 const LONGEST_SIDE = 2000;
 
@@ -69,7 +72,7 @@ const redrawn = (bytes: Uint8Array<ArrayBuffer>): Effect.Effect<Uint8Array, Pict
   );
 
 export const asPng = ({ bytes, type }: Loaded): Effect.Effect<Uint8Array, PictureError> => {
-  if (type === PNG) {
+  if (type === PNG && bytes.length <= LARGEST_PNG) {
     return Effect.succeed(bytes);
   }
   return redrawn(bytes);

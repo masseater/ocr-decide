@@ -25,7 +25,7 @@ const text = (value: string): Part => ({ type: "text", text: value });
 
 const png = (value: Uint8Array): Part => ({ type: "png", png: value });
 
-const askJson = <Codec extends Schema.Codec<unknown, string>>({
+const askJson = Effect.fn(function* askJson<Codec extends Schema.Codec<unknown, string>>({
   model,
   parts,
   schema,
@@ -35,19 +35,18 @@ const askJson = <Codec extends Schema.Codec<unknown, string>>({
   parts: readonly Part[];
   schema: Codec;
   jsonSchema: object;
-}>): Effect.Effect<
+}>): Effect.fn.Return<
   Readonly<{ output: Codec["Type"]; costUsd: number }>,
   ModelError,
   ModelApi | Codec["DecodingServices"]
-> =>
-  Effect.gen(function* generateAndDecode() {
-    const api = yield* ModelApi;
-    const { content, costUsd } = yield* api.generateJson({ model, parts, jsonSchema });
-    const output = yield* Schema.decodeEffect(schema)(content).pipe(
-      Effect.mapError((error) => ModelError.make({ reason: error.message })),
-    );
-    return { output, costUsd };
-  });
+> {
+  const api = yield* ModelApi;
+  const { content, costUsd } = yield* api.generateJson({ model, parts, jsonSchema });
+  const output = yield* Schema.decodeEffect(schema)(content).pipe(
+    Effect.mapError((error) => ModelError.make({ reason: error.message })),
+  );
+  return { output, costUsd };
+});
 
 /** @hime5 ocr-decide.extract-fields.generate.lines-schema */
 const LinesSchema = Schema.fromJsonString(Schema.Struct({ lines: Schema.Array(Schema.String) }));
@@ -161,7 +160,15 @@ const extractPrompt = (fields: readonly Field[]): string =>
     Arr.join("\n"),
   );
 
-const extractJsonSchema = (fields: readonly Field[]): object => ({
+/** @hime5 ocr-decide.extract-fields.generate.answer-schema */
+type AnswerSchema = Readonly<{
+  type: "object";
+  properties: Readonly<Record<string, Readonly<{ type: readonly string[]; description: string }>>>;
+  required: readonly string[];
+  additionalProperties: false;
+}>;
+
+const extractJsonSchema = (fields: readonly Field[]): AnswerSchema => ({
   type: "object",
   properties: Rec.fromEntries(
     pipe(

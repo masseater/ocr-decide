@@ -2,14 +2,16 @@
   "name": "ocr-decide",
   "version": "0.0.0",
   "private": true,
-  "description": "Serverless browser demo of ocr-decide that reads invoices with OCR and decision models, and the tools that measure it.",
+  "description": "Demo of ocr-decide that reads invoices with OCR in the browser and decision models behind AI Gateway, and the tools that measure it.",
   "type": "module",
   "imports": {
     "#/*": "./src/*",
     "#package.json": "./package.json"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
-    "@effect/ai-openrouter": "catalog:",
     "@r_masseater/plover": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
@@ -31,8 +33,6 @@
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-serif-jp": "catalog:",
     "@fontsource/zen-kurenaido": "catalog:",
-    "@opentelemetry/api": "catalog:",
-    "@opentelemetry/exporter-trace-otlp-http": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/og-card": "catalog:",
@@ -45,7 +45,6 @@
     "fastest-levenshtein": "catalog:",
     "happy-dom": "catalog:",
     "hyparquet": "catalog:",
-    "miniflare": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
     "satori": "catalog:",

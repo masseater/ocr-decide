@@ -12,8 +12,8 @@ type LocalizedText = ReturnType<typeof verbatim>;
 /** @hime5 ocr-decide.compare-ocr-engines.ocr-engines.tables.second-digits */
 const SECOND_DIGITS = 2;
 
-/** @hime5 ocr-decide.compare-ocr-engines.ocr-engines.tables.none */
-const NONE = 0;
+/** @hime5 ocr-decide.compare-ocr-engines.ocr-engines.tables.unmeasured-rate */
+const UNMEASURED_RATE = 0;
 
 /**
  * @hime5 ocr-decide.compare-ocr-engines.ocr-engines.tables.engine-column
@@ -64,7 +64,7 @@ const categoryTable = ({
     Arr.map((category) => ({
       id: category.id,
       label: verbatim(category.label),
-      cell: (run: EngineRun) => percent(run.byCategory[category.id] ?? NONE),
+      cell: (run: EngineRun) => percent(run.byCategory[category.id] ?? UNMEASURED_RATE),
     })),
   ),
 });

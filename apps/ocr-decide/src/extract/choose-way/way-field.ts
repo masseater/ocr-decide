@@ -2,7 +2,7 @@ import { NativeSelect, SelectOption } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { WAYS } from "#/extraction/index.ts";
+import { WAYS } from "#/extract/extraction/index.ts";
 import { messages } from "#/messages.ts";
 
 /** @stability experimental */

@@ -2,7 +2,7 @@ import { verbatim } from "@r_masseater/plover";
 import { Image } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
-import type { Picture } from "#/extraction/index.ts";
+import type { Picture } from "#/extract/extraction/index.ts";
 
 /** @stability experimental */
 export const PicturePreview = <Msg>({

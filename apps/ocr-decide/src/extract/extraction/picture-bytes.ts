@@ -1,10 +1,9 @@
 import { Effect, Match, Option, Predicate } from "effect";
 import { HttpClient } from "effect/http";
 
-import type { Source } from "#/extraction/picture.ts";
-
 import { asPng, failure } from "./as-png.ts";
 import type { Loaded, PictureError } from "./as-png.ts";
+import type { Source } from "./picture.ts";
 
 /** @hime5 ocr-decide.picture-bytes.no-type */
 const NO_TYPE = "";

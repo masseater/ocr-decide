@@ -95,18 +95,19 @@ const throughTesseract = ({
     Effect.withSpan("ocr-ja-bench.tesseract", { attributes: { id: page.id } }),
   );
 
-const throughVlm = ({
-  fs,
-  api,
-  model,
-  page,
-}: Readonly<{
-  fs: FileSystem.FileSystem;
-  api: ModelApi["Service"];
-  model: string;
-  page: Page;
-}>): Effect.Effect<Reading> =>
-  Effect.gen(function* askModel() {
+const throughVlm = Effect.fn(
+  function* throughVlm({
+    fs,
+    api,
+    model,
+    page,
+  }: Readonly<{
+    fs: FileSystem.FileSystem;
+    api: ModelApi["Service"];
+    model: string;
+    page: Page;
+  }>) {
+    yield* Effect.annotateCurrentSpan({ model, id: page.id });
     const png = yield* fs.readFile(page.image);
     const [duration, generated] = yield* api
       .generateJson({
@@ -124,13 +125,13 @@ const throughVlm = ({
       seconds: Duration.toSeconds(duration),
       costUsd: generated.costUsd,
     };
-  }).pipe(
-    Effect.match({
+  },
+  (answered, { page }) =>
+    Effect.match(answered, {
       onFailure: (error) => failed(page.id, error.message),
       onSuccess: (done): Reading => ({ id: page.id, status: "done", ...done }),
     }),
-    Effect.withSpan("ocr-ja-bench.vlm", { attributes: { model, id: page.id } }),
-  );
+);
 
 /** @hime5 ocr-decide.compare-ocr-engines.read.make-reader */
 const makeReader = Effect.gen(function* makeReader() {

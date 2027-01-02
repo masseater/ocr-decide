@@ -6,11 +6,13 @@ OCR Decide reads the issuer, issue date, total, tax and registration number of a
 
 ## Usage
 
-Install [Vite+](https://viteplus.dev), which installs the packages and runs every task, and get an API key of [OpenRouter](https://openrouter.ai), through which the models are called. The library is written in TypeScript with [Effect](https://effect.website) and runs [Tesseract.js](https://tesseract.projectnaptha.com) for the OCR. The demo uses [plover](https://github.com/masseater/plover) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/), deployed with [Alchemy](https://alchemy.run).
+Install [Vite+](https://viteplus.dev), which installs the packages and runs every task, and get an API key of [OpenRouter](https://openrouter.ai), which serves the models. Every call goes through [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), so you also need the id of the Cloudflare account that the demo is deployed to, which holds the gateway, and an API token of it with the AI Gateway Run permission. The library is written in TypeScript with [Effect](https://effect.website) and runs [Tesseract.js](https://tesseract.projectnaptha.com) for the OCR. The demo uses [plover](https://github.com/masseater/plover) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/), deployed with [Alchemy](https://alchemy.run).
 
 ```sh
 vp install
 export OPENROUTER_API_KEY=your-key
+export CLOUDFLARE_ACCOUNT_ID=your-account-id
+export CLOUDFLARE_API_TOKEN=your-token
 vp run -r invoice:measure
 ```
 

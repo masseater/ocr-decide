@@ -1,10 +1,11 @@
-import { publicAccess, commandService } from "@r_masseater/plover";
-import { Effect, Layer, Match, Predicate, Schema } from "effect";
+import { publicAccess, commandService, lineSchema } from "@r_masseater/plover";
+import { Effect, Layer, Match, Predicate } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 
-import { SourceSchema, pictureBytes } from "#/extraction/index.ts";
-import type { Source } from "#/extraction/index.ts";
-import { PicturePickerMessage } from "#/pick-picture/messages.ts";
+import { SourceSchema, pictureBytes } from "#/extract/extraction/index.ts";
+import type { Source } from "#/extract/extraction/index.ts";
+
+import { PicturePickerMessage } from "./messages.ts";
 
 const urlOf = (source: Source): string =>
   Match.value(source).pipe(
@@ -17,9 +18,11 @@ export class LoadPicture extends commandService<LoadPicture>()({
   impact: "reversible",
   invalidates: () => [],
   access: publicAccess(),
-  args: { name: Schema.String, source: SourceSchema },
+  args: { name: lineSchema({ max: 255 }), source: SourceSchema },
   success: PicturePickerMessage,
   mode: "switch",
+  optimistic: false,
+  notice: { success: "none" },
 }) {}
 
 /**

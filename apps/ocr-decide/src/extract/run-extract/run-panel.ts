@@ -6,6 +6,7 @@ import { Html } from "effect/ui/html";
 import { CircleX } from "lucide";
 
 import { messages } from "#/messages.ts";
+
 import {
   EMPTY_KEY,
   RunPanelMessage,
@@ -13,9 +14,9 @@ import {
   RunPanelProps,
   RunState,
   requestOf,
-} from "#/run-extract/messages.ts";
-import { ResultTable } from "#/run-extract/result-table.ts";
-import { RunExtract, runExtractLive } from "#/run-extract/run-extract.ts";
+} from "./messages.ts";
+import { ResultTable } from "./result-table.ts";
+import { RunExtract, runExtractLive } from "./run-extract.ts";
 
 const labelOf = RunState.match({
   Idle: () => messages.text("run"),
